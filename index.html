@@ -2,11 +2,12 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090A0C" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-    <title>
-      Cries Of Redemption | Experimental Rock & NuMetal from Savannah, GA
-    </title>
+    <title>Cries Of Redemption | Experimental Rock &amp; NuMetal from Savannah, GA</title>
     <meta
       name="description"
       content="Cries of Redemption is an experimental rock and NuMetal project by Ed Silva based in Savannah, Georgia. Music first! Music only! Zero gimmicks!"
@@ -16,74 +17,42 @@
       content="Cries of Redemption, Ed Silva, Savannah Georgia rock band, Experimental Rock, NuMetal, Classic Trance, Patterns album"
     />
 
-    <meta
-      property="og:title"
-      content="Cries Of Redemption | Official Music Site"
-    />
+    <meta property="og:title" content="Cries Of Redemption | Official Music Site" />
     <meta
       property="og:description"
       content="Discover the atmospheric, heavy, and cinematic rock sounds of Ed Silva's project, Cries of Redemption."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.criesofredemptionmusic.com/" />
-    <meta
-      property="og:image"
-      content="https://www.criesofredemptionmusic.com/apple-touch-icon.png"
-    />
+    <meta property="og:image" content="https://www.criesofredemptionmusic.com/apple-touch-icon.png" />
 
     <meta name="twitter:card" content="summary" />
-    <meta
-      name="twitter:title"
-      content="Cries Of Redemption | Official Music Site"
-    />
+    <meta name="twitter:title" content="Cries Of Redemption | Official Music Site" />
     <meta
       name="twitter:description"
       content="Experimental rock and NuMetal project by Ed Silva based in Savannah, Georgia."
     />
-    <meta
-      name="twitter:image"
-      content="https://www.criesofredemptionmusic.com/apple-touch-icon.png"
-    />
+    <meta name="twitter:image" content="https://www.criesofredemptionmusic.com/apple-touch-icon.png" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <link rel="manifest" href="site.webmanifest" />
-
     <link rel="canonical" href="https://www.criesofredemptionmusic.com/" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@600;700&family=Spline+Sans+Mono:wght@500&display=swap"
     />
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0"
     />
-    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="stylesheet" href="style.css" />
-
-    <!-- <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "MusicGroup",
-        "name": "Cries of Redemption",
-        "founder": {
-          "@type": "Person",
-          "name": "Ed Silva"
-        },
-        "genre": ["Experimental Rock", "NuMetal", "Trance", "Cinematic Trap"],
-        "location": {
-          "@type": "Place",
-          "name": "Savannah, Georgia"
-        },
-        "url": "https://www.criesofredemptionmusic.com/",
-        "sameAs": [
-          "https://www.reverbnation.com/criesofredemption",
-          "https://criesofredemption.bandcamp.com"
-        ]
-      }
-    </script> -->
 
     <script type="application/ld+json">
       {
@@ -112,350 +81,337 @@
     </script>
   </head>
 
-  <body class="has-background-black has-navbar-fixed-top">
-    <nav
-      class="navbar is-fixed-top has-background-black-bis custom-border-bottom"
-      role="navigation"
-    >
-      <div class="navbar-brand">
-        <!-- The Hamburger Icon -->
-        <a
-          role="button"
-          class="navbar-burger has-text-white"
-          aria-label="menu"
-          aria-expanded="false"
-          data-target="mainNav"
-        >
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-          <span aria-hidden="true"></span>
-        </a>
-      </div>
+  <body class="cor-app">
+    <div class="pwa-shell">
+      <!-- Sticky Top App Bar -->
+      <header class="pwa-header">
+        <div class="pwa-header-inner">
+          <a href="#home" class="brand-lockup nav-trigger" aria-label="Cries of Redemption Home">
+            <img src="assets/images/logo.jpg" alt="Cries of Redemption Emblem" class="brand-avatar" />
+            <div class="brand-text">
+              <span class="brand-title">Cries of Redemption</span>
+              <span class="brand-subtitle">Savannah, GA · PWA</span>
+            </div>
+          </a>
 
-      <div
-        id="mainNav"
-        class="navbar-menu has-background-black-bis py-2"
-        style="box-shadow: none"
-      >
-        <div class="navbar-start is-flex-grow-1 is-justify-content-center">
-          <a
-            href="#home"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Home</a
-          >
+          <nav class="desktop-nav-links" aria-label="Primary Navigation">
+            <a href="#home" class="desktop-nav-link nav-trigger is-active" data-view="home">Music</a>
+            <a href="#videos" class="desktop-nav-link nav-trigger" data-view="videos">Videos</a>
+            <a href="#press" class="desktop-nav-link nav-trigger" data-view="press">Press</a>
+            <a href="#blog" class="desktop-nav-link nav-trigger" data-view="blog">Chronicle</a>
+            <a href="#bio" class="desktop-nav-link nav-trigger" data-view="bio">Bio</a>
+            <a href="#photos" class="desktop-nav-link nav-trigger" data-view="photos">Photos</a>
+          </nav>
 
-          <a
-            href="#music"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Music</a
-          >
-          <a
-            href="#videos"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Videos</a
-          >
-          <a
-            href="#photos"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Photos</a
-          >
-          <a
-            href="#press"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Press</a
-          >
-          <a
-            href="#blog"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Blog</a
-          >
-          <a
-            href="#bio"
-            class="navbar-item has-text-grey-light px-3 nav-trigger"
-            >Bio</a
-          >
+          <div class="header-actions" id="fan-auth-container">
+            <button type="button" id="btn-open-playlist" class="pill-btn" aria-label="Open My Playlist">
+              <span class="material-symbols-outlined" style="color: var(--primary);" aria-hidden="true">queue_music</span>
+              <span id="playlist-count" class="tabular-nums">0</span>
+            </button>
 
-          <div class="navbar-item px-3" id="fan-auth-container">
-            <form id="subscribe-form" class="field has-addons mb-0">
-              <div class="control">
-                <input
-                  id="subscribe-email"
-                  class="input is-small is-rounded has-background-black has-text-white custom-border"
-                  type="email"
-                  placeholder="Join mailing list"
-                  required
-                />
-              </div>
-              <div class="control">
-                <button
-                  id="subscribe-btn"
-                  type="submit"
-                  class="button is-small is-dark is-rounded custom-border"
-                >
-                  Subscribe
+            <button type="button" id="btn-open-subscribe" class="icon-btn" aria-label="Join mailing list" title="Join mailing list">
+              <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+            </button>
+
+            <div id="fan-logged-in-bar" class="fan-logged-in-bar is-hidden">
+              <span id="fan-greeting" class="fan-greeting text-truncate"></span>
+              <button
+                id="fan-signout-btn"
+                type="button"
+                class="icon-btn"
+                style="width: 28px; height: 28px; border: none;"
+                title="Sign out"
+                aria-label="Sign out"
+              >
+                <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">logout</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="pwa-main">
+        <noscript>
+          <div class="surface-card mb-5">
+            <h2 class="section-heading">Cries of Redemption - Experimental Rock &amp; NuMetal from Savannah, GA</h2>
+            <p class="body-muted">
+              Founded in 2007 by guitarist and songwriter Ed Silva, Cries of Redemption creates honest, cinematic modern rock for the castaways, the misfits, and the broken. Music first. Music only. Zero gimmicks.
+            </p>
+          </div>
+        </noscript>
+
+        <!-- VIEW 1: HOME & MUSIC HUB -->
+        <section id="home" class="view-section view-stack" aria-label="Home and Music Hub">
+          <div class="hero-block">
+            <div class="hero-emblem-ring">
+              <img
+                src="assets/images/logo.jpg"
+                alt="Cries of Redemption Official Emblem"
+                class="hero-emblem"
+              />
+            </div>
+            <div class="hero-copy">
+              <h1 class="display-title">Cries of Redemption</h1>
+              <p class="body-muted">Experimental Rock &amp; NuMetal from Savannah, GA.</p>
+              <p id="band-tagline" class="eyebrow-ember">Music first. Music only. Zero gimmicks.</p>
+            </div>
+            <div class="hero-actions">
+              <button id="btn-hero-play-all" type="button" class="btn-primary">
+                <span class="material-symbols-outlined icon-filled" aria-hidden="true">play_arrow</span>
+                <span>Play All</span>
+              </button>
+              <button id="btn-hero-videos" type="button" class="btn-secondary">
+                <span class="material-symbols-outlined" aria-hidden="true">smart_display</span>
+                <span>Videos</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-header-row">
+              <h2 class="section-heading">Releases</h2>
+              <span class="body-sm-muted">Tap a release to filter</span>
+            </div>
+            <div id="album-grid" class="columns is-multiline"></div>
+          </div>
+
+          <div>
+            <div class="section-header-row">
+              <h2 class="section-heading">Tracks</h2>
+              <span id="track-count-label" class="mono-meta" style="color: var(--slate-muted);"></span>
+            </div>
+            <div id="album-filter-banner" class="album-filter-banner is-hidden"></div>
+            <div id="song-list" class="song-list-stack"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: VIDEO GALLERY -->
+        <section id="videos" class="view-section view-stack is-hidden" aria-label="Video Gallery">
+          <div>
+            <h1 class="page-title">Video Gallery</h1>
+            <p class="body-muted">Tap any release below to load it into the stage player.</p>
+          </div>
+
+          <section aria-label="Active video stage player" class="video-stage-card">
+            <div class="video-aspect" id="stage-video-frame">
+              <img id="stage-thumb" src="assets/images/album-cover.jpg" alt="Active video preview" />
+              <div class="video-scrim">
+                <button type="button" id="btn-stage-play" aria-label="Play active video" class="play-circle-lg">
+                  <span class="material-symbols-outlined icon-xl icon-filled" aria-hidden="true">play_arrow</span>
                 </button>
               </div>
-            </form>
-            <div id="fan-logged-in-bar" class="is-hidden is-flex is-align-items-center" style="gap: 8px;">
-              <span id="fan-greeting" class="is-size-7 has-text-grey-light" style="max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
-              <button id="btn-open-playlist" type="button" class="button is-small is-dark is-rounded custom-border" title="View your custom playlist">
-                <i class="fa-solid fa-list mr-1"></i> Playlist (<span id="playlist-count">0</span>)
-              </button>
-              <button id="fan-signout-btn" type="button" class="button is-small is-text has-text-grey p-0 ml-1" title="Sign out" style="text-decoration: none;">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-              </button>
             </div>
+            <div class="video-stage-meta">
+              <span id="stage-category" class="eyebrow-ember">Featured Video</span>
+              <h2 id="stage-title" class="section-heading">Loading videos...</h2>
+              <p id="stage-meta" class="body-sm-muted">Cries of Redemption · Official YouTube Release</p>
+            </div>
+          </section>
+
+          <div role="tablist" aria-label="Video categories" class="tabs-bar tabs-3">
+            <button type="button" role="tab" class="tab-btn video-filter-btn is-selected" data-filter="all" aria-selected="true">All Videos</button>
+            <button type="button" role="tab" class="tab-btn video-filter-btn" data-filter="vocal" aria-selected="false">Vocals / Collab</button>
+            <button type="button" role="tab" class="tab-btn video-filter-btn" data-filter="instrumental" aria-selected="false">Instrumentals</button>
           </div>
-        </div>
-      </div>
-    </nav>
 
-    <!-- HOME VIEW: Visible by default -->
-    <section
-      id="home"
-      class="hero is-fullheight-with-navbar is-black view-section"
-    >
-      <div
-        class="hero-body is-flex-direction-column is-justify-content-center is-align-items-center"
-      >
-        <figure class="image mb-4" style="max-width: 320px; width: 100%">
-          <img
-            src="assets/images/logo.jpg" class="home-logo-img"
-            alt="Cries of Redemption Official Logo"
-          />
-        </figure>
-        <p
-          id="band-tagline"
-          class="subtitle is-5 is-uppercase has-text-grey mb-4 has-text-centered"
-        ></p>
-      </div>
-    </section>
-
-    <main class="cr-background container is-max-desktop pb-6 mb-6">
-      <noscript>
-        <div style="display: none">
-          <h2>
-            Cries of Redemption - Experimental Rock & NuMetal from Savannah, GA
-          </h2>
-          <p>
-            Founded in 2007 by guitarist and songwriter Ed Silva, Cries of
-            Redemption creates honest, cinematic modern rock for the castaways,
-            the misfits, and the broken. Music first. Music only. Zero gimmicks.
-          </p>
-          <p>
-            Check out our latest singles including Behind The Mask, This Is What
-            It Feels Like, and Torn.
-          </p>
-        </div>
-      </noscript>
-      <!-- BIO VIEW: Hidden by default -->
-      <section
-        id="bio"
-        class="section px-5 pt-6 has-text-centered view-section is-hidden"
-        style="min-height: 80vh"
-      >
-        <h2 class="title is-4 is-uppercase custom-border-bottom pb-2 mb-4">
-          Bio
-        </h2>
-        <div
-          id="band-location"
-          class="tag is-dark is-rounded mb-4 custom-border"
-        ></div>
-        <p
-          id="band-bio"
-          class="content has-text-grey-light mx-auto mb-0"
-          style="max-width: 600px"
-        ></p>
-      </section>
-
-      <!-- MUSIC VIEW: Hidden by default -->
-      <div
-        id="music"
-        class="px-5 pt-6 view-section is-hidden"
-        style="min-height: 80vh"
-      >
-        <section class="section pt-0 px-0">
-          <h2 class="title is-5 is-uppercase custom-border-bottom pb-2 mb-4">
-            Songs
-          </h2>
-          <div
-            id="song-list"
-            class="is-flex is-flex-direction-column"
-            style="gap: 8px"
-          ></div>
+          <div id="video-grid" class="columns is-multiline"></div>
         </section>
 
-        <section class="section pt-0 px-0 mt-6">
-          <h2 class="title is-5 is-uppercase custom-border-bottom pb-2 mb-4">
-            Albums
-          </h2>
-          <div id="album-grid" class="columns is-multiline">
-            <div class="column is-12">
-              <div
-                class="box is-flex is-align-items-center has-background-black-bis custom-border"
-                style="gap: 16px"
-              >
-                <figure class="image is-96x96 m-0" style="flex-shrink: 0;">
-                  <img
-                    id="album-cover"
-                    src="assets/images/album-cover.jpg"
-                    alt="Cries of Redemption Album Artwork"
-                    class="is-rounded"
-                    style="object-fit: cover; width: 96px; height: 96px;"
-                  />
-                </figure>
-                <div>
-                  <div
-                    id="album-title"
-                    class="title is-6 mb-1 has-text-white"
-                  >A Collection of Singles</div>
-                  <div
-                    id="album-subtitle"
-                    class="subtitle is-7 has-text-grey"
-                  >27 songs</div>
-                </div>
+        <!-- VIEW 3: BAND EDITORIAL (PRESS, CHRONICLE, BIO, PHOTOS) -->
+        <section id="editorial" class="view-section view-stack is-hidden" aria-label="Band Editorial">
+          <div>
+            <h1 class="page-title">Press, Chronicle &amp; Bio</h1>
+            <p class="body-muted">Press highlights, studio dispatches, band story, and live photos.</p>
+          </div>
+
+          <div role="tablist" aria-label="Editorial sections" class="tabs-bar tabs-4">
+            <button type="button" role="tab" id="tab-press" aria-selected="true" aria-controls="panel-press" class="tab-btn ed-tab is-selected" data-panel="press">Press</button>
+            <button type="button" role="tab" id="tab-blog" aria-selected="false" aria-controls="panel-blog" class="tab-btn ed-tab" data-panel="blog">Chronicle</button>
+            <button type="button" role="tab" id="tab-bio" aria-selected="false" aria-controls="panel-bio" class="tab-btn ed-tab" data-panel="bio">Bio</button>
+            <button type="button" role="tab" id="tab-photos" aria-selected="false" aria-controls="panel-photos" class="tab-btn ed-tab" data-panel="photos">Photos</button>
+          </div>
+
+          <section role="tabpanel" id="panel-press" aria-labelledby="tab-press" class="view-stack">
+            <div id="press-list" class="view-stack"></div>
+          </section>
+
+          <section role="tabpanel" id="panel-blog" aria-labelledby="tab-blog" class="view-stack is-hidden">
+            <div id="blog-list" class="view-stack"></div>
+          </section>
+
+          <section role="tabpanel" id="panel-bio" aria-labelledby="tab-bio" class="view-stack is-hidden">
+            <div class="surface-card bio-card">
+              <div id="band-location" class="location-pill">Savannah, GA · Rock</div>
+              <p id="band-bio" class="body-muted"></p>
+              <div class="pt-3">
+                <button type="button" id="btn-bio-subscribe" class="btn-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <span>Join Mailing List &amp; Save Playlists</span>
+                </button>
               </div>
             </div>
-          </div>
+          </section>
+
+          <section role="tabpanel" id="panel-photos" aria-labelledby="tab-photos" class="view-stack is-hidden">
+            <div id="photo-grid" class="photo-grid"></div>
+          </section>
         </section>
+
+        <!-- Footer -->
+        <footer class="pwa-footer">
+          <div class="social-links-row">
+            <a
+              href="https://music.apple.com/mx/artist/cries-of-redemption/1861029646"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="Apple Music"
+            >
+              <i class="fa-brands fa-apple"></i>
+            </a>
+            <a
+              href="https://www.youtube.com/channel/UCsKAfePRMUAsAAf3Z0w4PMw"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="YouTube Music"
+            >
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a
+              href="https://criesofredemption.bandcamp.com/album/cries-of-redemption"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-icon-link"
+              aria-label="Bandcamp"
+            >
+              <i class="fa-brands fa-bandcamp"></i>
+            </a>
+          </div>
+          <p class="body-sm-muted">powered by: Silva Digital Footprint</p>
+          <p class="body-sm-muted">&copy; 2007 - 2026 Cries of Redemption. All Rights Reserved.</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Native HTML5 Audio Element -->
+    <audio id="audio-player" preload="metadata"></audio>
+
+    <!-- Persistent Docked Mini-Player -->
+    <aside id="mini-player" class="mini-player" aria-label="Mini Audio Player">
+      <div class="mini-progress-track">
+        <div id="mini-progress-fill" class="mini-progress-fill"></div>
       </div>
-      <section
-        id="videos"
-        class="section pt-6 px-5 view-section is-hidden"
-        style="min-height: 80vh"
-      >
-        <h2 class="title is-5 is-uppercase custom-border-bottom pb-2 mb-4">
-          Videos
-        </h2>
-        <!-- Bulma's column grid will automatically stack these on mobile and sit side-by-side on desktop -->
-        <div id="video-grid" class="columns is-multiline"></div>
-      </section>
-      <!-- PHOTOS VIEW: Hidden by default -->
-      <section
-        id="photos"
-        class="section pt-6 px-5 mb-6 view-section is-hidden"
-        style="min-height: 80vh"
-      >
-        <h2 class="title is-5 is-uppercase custom-border-bottom pb-2 mb-4">
-          Photos
-        </h2>
-        <div id="photo-grid"></div>
-      </section>
-
-      <section
-        id="press"
-        class="section pt-6 px-5 view-section is-hidden"
-        style="min-height: 80vh"
-      >
-        <h2 class="title is-5 is-uppercase custom-border-bottom pb-2 mb-4">
-          Press
-        </h2>
-        <div
-          id="press-list"
-          class="is-flex is-flex-direction-column"
-          style="gap: 16px"
-        ></div>
-      </section>
-      <section
-        id="blog"
-        class="section pt-6 px-5 view-section is-hidden"
-        style="min-height: 80vh"
-      >
-        <h2 class="title is-5 is-uppercase custom-border-bottom pb-2 mb-4">
-          The COR Chronicle
-        </h2>
-        <div
-          id="blog-list"
-          class="is-flex is-flex-direction-column"
-          style="gap: 40px"
-        ></div>
-      </section>
-      <footer class="section px-5 pt-6 pb-6 has-text-centered">
-        <div class="is-flex is-justify-content-center mb-4" style="gap: 24px">
-          <!-- Replace the # with your actual profile URLs -->
-          <a
-            href="https://music.apple.com/mx/artist/cries-of-redemption/1861029646"
-            target="_blank"
-            class="has-text-grey-light is-size-4 transition-color"
-            aria-label="Apple Music"
-            ><i class="fa-brands fa-apple"></i
-          ></a>
-          <a
-            href="https://www.youtube.com/channel/UCsKAfePRMUAsAAf3Z0w4PMw"
-            target="_blank"
-            class="has-text-grey-light is-size-4 transition-color"
-            aria-label="YouTube Music"
-            ><i class="fa-brands fa-youtube"></i
-          ></a>
-          <a
-            href="https://criesofredemption.bandcamp.com/album/cries-of-redemption"
-            target="_blank"
-            class="has-text-grey-light is-size-4 transition-color"
-            aria-label="Bandcamp"
-            ><i class="fa-brands fa-bandcamp"></i
-          ></a>
-        </div>
-
-        <p class="is-size-7 has-text-grey mb-1">
-          powered by: Silva Digital Footprint
-        </p>
-        <p class="is-size-7 has-text-grey">
-          &copy; 2007 - 2026 Cries of Redemption. All Rights Reserved.
-        </p>
-      </footer>
-    </main>
-
-    <!--  <aside class="now-playing-bar has-background-black-bis custom-border-top">
-      <div
-        class="container is-max-desktop is-flex is-align-items-center is-justify-content-space-between"
-        style="gap: 24px; width: 100%"
-      >
-        <div
-          id="now-playing-title"
-          class="is-size-6 has-text-weight-semibold has-text-white is-flex-shrink-0"
-          style="white-space: nowrap"
-        >
-          Select a track to play
-        </div>
-        <div class="is-flex-grow-1">
-          <audio id="audio-player" controls controlsList="nodownload"></audio>
-        </div>
-      </div>
-    </aside> -->
-
-    <aside class="now-playing-bar has-background-black-bis custom-border-top">
-      <div
-        class="container is-max-desktop is-flex is-align-items-center is-justify-content-space-between"
-        style="gap: 12px; width: 100%"
-      >
-        <!-- Removed is-flex-shrink-0. Added max-width, overflow: hidden, and text-overflow: ellipsis -->
-        <div
-          id="now-playing-title"
-          class="is-size-7-mobile is-size-6-tablet has-text-weight-semibold has-text-white"
-          style="
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 35%;
-          "
-        >
-          Select a track to play
-        </div>
-        <!-- Added min-width: 0 to prevent the flex-child from overflowing -->
-        <div class="is-flex-grow-1" style="min-width: 0">
-          <audio id="audio-player" controls controlsList="nodownload"></audio>
-        </div>
-        <button
-          id="btn-current-song-info"
-          class="button is-small is-dark custom-border"
-          title="Song Details, Lyrics &amp; Credits"
-          aria-label="View Song Details, Lyrics and Credits"
-          style="flex-shrink: 0;"
-        >
-          <i class="fa-solid fa-file-lines"></i>
+      <div class="mini-player-inner">
+        <button type="button" id="btn-mini-expand" class="mini-player-meta" aria-label="Open full audio player">
+          <img id="mini-artwork" src="assets/images/album-cover.jpg" alt="Current track artwork" class="mini-artwork" />
+          <div style="min-width: 0; flex: 1;">
+            <div id="now-playing-title" class="song-title">Select a track to play</div>
+            <div id="now-playing-subtitle" class="body-sm-muted text-truncate">Cries of Redemption</div>
+          </div>
         </button>
+        <div class="mini-controls">
+          <button type="button" id="btn-mini-play-pause" class="icon-btn" aria-label="Play or pause">
+            <span id="icon-mini-play-pause" class="material-symbols-outlined icon-filled" aria-hidden="true">play_arrow</span>
+          </button>
+          <button type="button" id="btn-mini-next" class="icon-btn" aria-label="Next track">
+            <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
+          </button>
+        </div>
       </div>
     </aside>
+
+    <!-- Mobile Bottom Tab Bar (<= 768px) -->
+    <nav class="pwa-bottom-nav" aria-label="Mobile Navigation">
+      <a href="#home" class="bottom-nav-item nav-trigger is-active" data-view="home">
+        <span class="material-symbols-outlined" aria-hidden="true">library_music</span>
+        <span>Music</span>
+      </a>
+      <a href="#videos" class="bottom-nav-item nav-trigger" data-view="videos">
+        <span class="material-symbols-outlined" aria-hidden="true">smart_display</span>
+        <span>Videos</span>
+      </a>
+      <a href="#editorial" class="bottom-nav-item nav-trigger" data-view="editorial">
+        <span class="material-symbols-outlined" aria-hidden="true">newspaper</span>
+        <span>Band</span>
+      </a>
+      <button type="button" id="btn-nav-player" class="bottom-nav-item" aria-label="Open Player">
+        <span class="material-symbols-outlined" aria-hidden="true">graphic_eq</span>
+        <span>Player</span>
+      </button>
+    </nav>
+
+    <!-- FULL-SCREEN INTERACTIVE AUDIO PLAYER SHEET -->
+    <div
+      class="player-sheet-overlay"
+      id="audio-player-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Interactive Audio Player"
+    >
+      <div class="player-sheet">
+        <div class="card-header-row">
+          <button type="button" id="btn-player-close" class="icon-btn icon-btn-lg" aria-label="Minimize audio player">
+            <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
+          </button>
+          <div style="text-align: center; min-width: 0;">
+            <div class="eyebrow-ember" style="color: var(--slate-muted);">Playing from Release</div>
+            <div id="player-release-name" class="body-muted text-truncate" style="color: var(--on-ground); font-weight: 600;">A Collection of Singles</div>
+          </div>
+          <button type="button" id="btn-bookmark-current" class="icon-btn icon-btn-lg" aria-label="Bookmark current track">
+            <span id="icon-bookmark-current" class="material-symbols-outlined" aria-hidden="true">bookmark_add</span>
+          </button>
+        </div>
+
+        <div class="player-art-frame">
+          <img id="player-art" src="assets/images/album-cover.jpg" alt="Current release cover art" />
+        </div>
+
+        <div style="text-align: center; display: flex; flex-direction: column; gap: 4px;">
+          <h2 id="player-title" class="page-title">Select a track to play</h2>
+          <p id="player-collab" class="body-muted" style="color: var(--primary);">Cries of Redemption</p>
+          <p id="player-composer" class="body-sm-muted">Composer: Ed Silva</p>
+        </div>
+
+        <div>
+          <input id="audio-scrubber" type="range" min="0" max="100" value="0" aria-label="Seek track position" class="range-slider" />
+          <div class="card-header-row mono-meta" style="color: var(--slate-muted); margin-top: 6px;">
+            <span id="time-elapsed">00:00</span>
+            <span id="time-total">00:00</span>
+          </div>
+        </div>
+
+        <div class="transport-row">
+          <button type="button" id="btn-shuffle" class="icon-btn btn-transport-toggle" aria-label="Toggle shuffle" title="Shuffle">
+            <span class="material-symbols-outlined" aria-hidden="true">shuffle</span>
+          </button>
+
+          <div class="transport-center">
+            <button type="button" id="btn-prev" class="btn-transport" aria-label="Previous track">
+              <span class="material-symbols-outlined icon-lg" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" id="btn-play-pause" class="btn-transport-play" aria-label="Play or pause">
+              <span id="icon-play-pause" class="material-symbols-outlined icon-xl icon-filled" aria-hidden="true">play_arrow</span>
+            </button>
+            <button type="button" id="btn-next" class="btn-transport" aria-label="Next track">
+              <span class="material-symbols-outlined icon-lg" aria-hidden="true">skip_next</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-repeat" class="icon-btn btn-transport-toggle" aria-label="Toggle repeat" title="Repeat">
+            <span id="icon-repeat" class="material-symbols-outlined" aria-hidden="true">repeat</span>
+          </button>
+        </div>
+
+        <div style="display: flex; justify-content: center;">
+          <button type="button" id="btn-current-song-info" class="btn-secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">lyrics</span>
+            <span>Lyrics &amp; Credits</span>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- SONG DETAILS, CREDITS & LYRICS MODAL DRAWER -->
     <div
@@ -466,58 +422,34 @@
       aria-label="Song Details and Lyrics"
     >
       <div class="song-details-content">
-        <div
-          class="is-flex is-justify-content-space-between is-align-items-center mb-4 pb-3"
-          style="border-bottom: 1px solid #1f1f22;"
-        >
-          <span class="is-size-6 has-text-weight-bold has-text-white is-uppercase" style="letter-spacing: 1px;">
-            Lyrics &amp; Credits
-          </span>
-          <button
-            class="delete is-medium"
-            id="song-details-close"
-            aria-label="close"
-          ></button>
+        <div class="card-header-row pb-3 mb-4" style="border-bottom: 1px solid var(--outline-variant);">
+          <span class="eyebrow-ember" style="color: var(--on-ground);">Lyrics &amp; Credits</span>
+          <button class="delete is-medium" id="song-details-close" aria-label="Close lyrics drawer"></button>
         </div>
 
         <div class="drawer-artwork-frame">
-          <img
-            id="drawer-artwork"
-            src="assets/images/album-cover.jpg"
-            alt="Song Artwork"
-            class="drawer-artwork-img"
-          />
+          <img id="drawer-artwork" src="assets/images/album-cover.jpg" alt="Song Artwork" class="drawer-artwork-img" />
         </div>
 
-        <h3 class="title is-4 mb-2 has-text-white" id="drawer-title">Song Title</h3>
+        <h3 class="section-heading mb-3" id="drawer-title">Song Title</h3>
 
-        <div class="box has-background-black-bis custom-border p-3 mb-4">
-          <p class="is-size-7 has-text-grey-light mb-1">
-            <strong class="has-text-grey">Composer(s):</strong> <span id="drawer-composers" class="has-text-white">Ed Silva</span>
+        <div class="surface-card mb-4">
+          <p class="body-sm-muted">
+            <strong style="color: var(--on-ground);">Composer(s):</strong> <span id="drawer-composers">Ed Silva</span>
           </p>
-          <p class="is-size-7 has-text-grey-light mb-1">
-            <strong class="has-text-grey">Collaborator(s):</strong> <span id="drawer-collaborators" class="has-text-white">—</span>
+          <p class="body-sm-muted">
+            <strong style="color: var(--on-ground);">Collaborator(s):</strong> <span id="drawer-collaborators">—</span>
           </p>
-          <p class="is-size-7 has-text-grey">
-            <strong class="has-text-grey">Copyright:</strong> &copy; 2007 - 2026 Cries of Redemption. All Rights Reserved.
+          <p class="body-sm-muted">
+            <strong style="color: var(--on-ground);">Copyright:</strong> &copy; 2007 - 2026 Cries of Redemption. All Rights Reserved.
           </p>
         </div>
 
-        <h4 class="title is-6 mb-2 has-text-grey-light is-uppercase" style="letter-spacing: 1px; font-size: 0.8rem;">
-          Lyrics
-        </h4>
-        <div class="drawer-lyrics-text" id="drawer-lyrics">
-          Lyrics currently unavailable for this track.
-        </div>
+        <h4 class="eyebrow-ember mb-2">Lyrics</h4>
+        <div class="drawer-lyrics-text" id="drawer-lyrics">Lyrics currently unavailable for this track.</div>
       </div>
     </div>
 
-    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
-    <script>
-      window.plyrPlayer = new Plyr("#audio-player", {
-        controls: ["play", "progress", "current-time", "mute", "volume"],
-      });
-    </script>
     <!-- FAN CUSTOM PLAYLIST DRAWER -->
     <div
       class="song-details-overlay"
@@ -527,33 +459,55 @@
       aria-label="My Playlist"
     >
       <div class="song-details-content">
-        <div
-          class="is-flex is-justify-content-space-between is-align-items-center mb-4 pb-3"
-          style="border-bottom: 1px solid #1f1f22;"
-        >
-          <div class="is-flex is-align-items-center" style="gap: 8px;">
-            <i class="fa-solid fa-list has-text-danger"></i>
-            <span class="is-size-6 has-text-weight-bold has-text-white is-uppercase" style="letter-spacing: 1px;">
-              My Playlist
-            </span>
+        <div class="card-header-row pb-3 mb-4" style="border-bottom: 1px solid var(--outline-variant);">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="material-symbols-outlined" style="color: var(--primary);" aria-hidden="true">queue_music</span>
+            <span class="eyebrow-ember" style="color: var(--on-ground);">My Playlist</span>
           </div>
-          <button
-            class="delete is-medium"
-            id="fan-playlist-close"
-            aria-label="close"
-          ></button>
+          <button class="delete is-medium" id="fan-playlist-close" aria-label="Close playlist drawer"></button>
         </div>
 
-        <div class="is-flex is-justify-content-space-between is-align-items-center mb-4">
-          <p class="is-size-7 has-text-grey">Custom queue saved to your fan profile.</p>
-          <button id="btn-play-all-playlist" class="button is-small is-danger is-rounded custom-border">
-            <i class="fa-solid fa-play mr-1"></i> Play All
+        <div class="card-header-row mb-4">
+          <p class="body-sm-muted">Custom queue saved to your fan profile.</p>
+          <button id="btn-play-all-playlist" type="button" class="btn-primary" style="min-height: 36px; padding: 6px 14px; font-size: 12px;">
+            <span class="material-symbols-outlined icon-filled" style="font-size: 16px;" aria-hidden="true">play_arrow</span>
+            <span>Play All</span>
           </button>
         </div>
 
-        <div id="fan-playlist-items">
-          <!-- Dynamically populated by fan-auth.js -->
+        <div id="fan-playlist-items"></div>
+      </div>
+    </div>
+
+    <!-- MAILING LIST & MAGIC LINK SUBSCRIBE MODAL -->
+    <div
+      class="modal-sheet-overlay"
+      id="subscribe-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Join Mailing List"
+    >
+      <div class="modal-sheet-card">
+        <div class="card-header-row">
+          <span class="eyebrow-ember">Fan Access</span>
+          <button class="delete is-medium" id="subscribe-modal-close" aria-label="Close subscribe modal"></button>
         </div>
+        <h2 class="section-heading">Join the Mailing List</h2>
+        <p class="body-muted">
+          Enter your email for new release updates and a passwordless magic link to save your personal playlist.
+        </p>
+        <form id="subscribe-form" style="display: flex; flex-direction: column; gap: 12px;">
+          <input
+            id="subscribe-email"
+            class="cor-input"
+            type="email"
+            placeholder="you@example.com"
+            required
+          />
+          <button id="subscribe-btn" type="submit" class="btn-primary" style="width: 100%;">
+            Send Magic Link
+          </button>
+        </form>
       </div>
     </div>
 

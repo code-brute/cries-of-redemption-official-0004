@@ -21,3 +21,11 @@ hold
 __index.html
 __player.js
 __style.js
+!.env.example
+
+# Internal IP, architecture specs & learning logs
+docs/internal/
+private/
+*BLUEPRINT*.md
+*ARCHITECTURE*.md
+PROMPTS.md

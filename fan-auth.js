@@ -2,22 +2,23 @@
  * fan-auth.js — Cries Of Redemption
  *
  * Handles:
- *  1. Fan Subscription to Mailing List (via 'subscribers' table).
+ *  1. Fan Subscription to Mailing List (via 'subscribers' table) & Subscribe Modal.
  *  2. Passwordless Magic Link Authentication (via Supabase Auth signInWithOtp).
  *  3. Custom Fan Playlist ("My Playlist") with Supabase sync and local fallback.
- *  4. Dedicated Fan Playlist Drawer with direct Plyr playback integration.
+ *  4. Dedicated Fan Playlist Drawer + Full-Screen Player Bookmark Sync.
  */
 (function () {
   'use strict';
 
-  // State
   var client = null;
   var currentUser = null;
-  var fanPlaylist = []; // Array of song titles
+  var fanPlaylist = [];
 
   function initClient() {
     var c = window.SUPABASE_CONFIG;
-    if (!c || !c.url || !c.anonKey || !window.supabase) return null;
+    if (!c || !c.url || !c.anonKey || !window.supabase) {
+      return null;
+    }
     try {
       return window.supabase.createClient(c.url, c.anonKey);
     } catch (e) {
@@ -26,7 +27,6 @@
     }
   }
 
-  // ---------------------------------------------------------------- Notifications
   function showNotice(message, isError) {
     var toast = document.getElementById('fan-auth-toast');
     if (!toast) {
@@ -36,18 +36,47 @@
       document.body.appendChild(toast);
     }
     toast.textContent = message;
-    toast.className = 'fan-toast is-visible' + (isError ? ' is-error' : ' is-success');
+    if (isError) {
+      toast.className = 'fan-toast is-visible is-error';
+    } else {
+      toast.className = 'fan-toast is-visible is-success';
+    }
     clearTimeout(toast._timer);
     toast._timer = setTimeout(function () {
       toast.className = 'fan-toast';
     }, 6000);
   }
 
-  // ---------------------------------------------------------------- Storage Helpers
+  function openSubscribeModal() {
+    var modal = document.getElementById('subscribe-modal');
+    if (!modal) {
+      return;
+    }
+    modal.classList.add('is-active');
+    document.body.style.overflow = 'hidden';
+    var input = document.getElementById('subscribe-email');
+    if (input) {
+      input.focus({ preventScroll: true });
+    }
+  }
+
+  function closeSubscribeModal() {
+    var modal = document.getElementById('subscribe-modal');
+    if (!modal) {
+      return;
+    }
+    modal.classList.remove('is-active');
+    document.body.style.overflow = '';
+  }
+
   function getLocalPlaylist(userId) {
     try {
-      var raw = localStorage.getItem('cor_playlist_' + (userId || 'guest'));
-      return raw ? JSON.parse(raw) : [];
+      var suffix = userId || 'guest';
+      var raw = localStorage.getItem('cor_playlist_' + suffix);
+      if (raw) {
+        return JSON.parse(raw);
+      }
+      return [];
     } catch (e) {
       return [];
     }
@@ -55,11 +84,35 @@
 
   function setLocalPlaylist(userId, list) {
     try {
-      localStorage.setItem('cor_playlist_' + (userId || 'guest'), JSON.stringify(list));
-    } catch (e) {}
+      var suffix = userId || 'guest';
+      localStorage.setItem('cor_playlist_' + suffix, JSON.stringify(list));
+    } catch (e) {
+      console.warn('[fan-auth] Local storage unavailable');
+    }
   }
 
-  // ---------------------------------------------------------------- Playlist Sync
+  async function saveUserPlaylist(user, list) {
+    fanPlaylist = list;
+    if (user) {
+      setLocalPlaylist(user.id, list);
+    }
+
+    if (client && user) {
+      try {
+        await client.from('user_playlists').upsert({
+          user_id: user.id,
+          name: 'My Playlist',
+          song_titles: list,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'user_id,name' });
+      } catch (e) {
+        console.warn('[fan-auth] Remote playlist sync failed:', e.message);
+      }
+    }
+
+    updatePlaylistUI();
+  }
+
   async function loadUserPlaylist(user) {
     if (!user) {
       fanPlaylist = [];
@@ -82,7 +135,6 @@
           fanPlaylist = res.data.song_titles;
           setLocalPlaylist(user.id, fanPlaylist);
         } else if (localList.length > 0) {
-          // If remote empty but local has items, save to remote
           await saveUserPlaylist(user, localList);
         }
       } catch (e) {
@@ -93,31 +145,13 @@
     updatePlaylistUI();
   }
 
-  async function saveUserPlaylist(user, list) {
-    fanPlaylist = list;
-    if (user) setLocalPlaylist(user.id, list);
-
-    if (client && user) {
-      try {
-        await client.from('user_playlists').upsert({
-          user_id: user.id,
-          name: 'My Playlist',
-          song_titles: list,
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'user_id,name' });
-      } catch (e) {
-        console.warn('[fan-auth] Remote playlist sync failed:', e.message);
-      }
-    }
-
-    updatePlaylistUI();
-  }
-
   function toggleSongInPlaylist(songTitle) {
+    if (!songTitle) {
+      return;
+    }
     if (!currentUser) {
       showNotice('Please subscribe with your email to create and save your own playlist!', false);
-      var input = document.getElementById('subscribe-email');
-      if (input) input.focus();
+      openSubscribeModal();
       return;
     }
 
@@ -125,101 +159,167 @@
     var updated = fanPlaylist.slice();
     if (index > -1) {
       updated.splice(index, 1);
-      showNotice('Removed "' + songTitle + '" from your playlist.');
+      showNotice('Removed "' + songTitle + '" from your playlist.', false);
     } else {
       updated.push(songTitle);
-      showNotice('Added "' + songTitle + '" to your playlist!');
+      showNotice('Added "' + songTitle + '" to your playlist!', false);
     }
 
     saveUserPlaylist(currentUser, updated);
   }
 
-  // ---------------------------------------------------------------- UI Updates
+  function updateCurrentPlayerBookmarkButton() {
+    var iconEl = document.getElementById('icon-bookmark-current');
+    var btnEl = document.getElementById('btn-bookmark-current');
+    if (!iconEl || !btnEl) {
+      return;
+    }
+
+    var currentSong = null;
+    if (window.corPlayer && typeof window.corPlayer.getCurrentSong === 'function') {
+      currentSong = window.corPlayer.getCurrentSong();
+    }
+
+    var isSaved = false;
+    if (currentSong && currentSong.title) {
+      isSaved = fanPlaylist.indexOf(currentSong.title) > -1;
+    }
+
+    if (isSaved) {
+      iconEl.textContent = 'bookmark';
+      iconEl.classList.add('icon-filled');
+      iconEl.style.color = 'var(--primary)';
+      btnEl.setAttribute('aria-label', 'Remove current track from playlist');
+    } else {
+      iconEl.textContent = 'bookmark_add';
+      iconEl.classList.remove('icon-filled');
+      iconEl.style.color = '';
+      btnEl.setAttribute('aria-label', 'Bookmark current track');
+    }
+  }
+
+  function setBookmarkIconState(btn, isSaved) {
+    btn.innerHTML = '';
+    var icon = document.createElement('span');
+    icon.className = 'material-symbols-outlined';
+    icon.style.fontSize = '18px';
+    icon.setAttribute('aria-hidden', 'true');
+    if (isSaved) {
+      icon.classList.add('icon-filled');
+      icon.textContent = 'bookmark';
+      btn.classList.add('is-saved');
+      btn.title = 'Remove from My Playlist';
+    } else {
+      icon.textContent = 'bookmark_add';
+      btn.classList.remove('is-saved');
+      btn.title = 'Add to My Playlist';
+    }
+    btn.setAttribute('aria-label', btn.title);
+    btn.appendChild(icon);
+  }
+
   function updatePlaylistUI() {
     var countEl = document.getElementById('playlist-count');
-    if (countEl) countEl.textContent = fanPlaylist.length;
+    if (countEl) {
+      countEl.textContent = String(fanPlaylist.length);
+    }
 
-    // Update icons on tracklist
     document.querySelectorAll('.song-row').forEach(function (row) {
       var titleEl = row.querySelector('.song-title');
-      if (!titleEl) return;
+      if (!titleEl) {
+        return;
+      }
       var title = titleEl.textContent.trim();
       var btn = row.querySelector('.song-playlist-btn');
       if (btn) {
         var isIn = fanPlaylist.indexOf(title) > -1;
-        btn.innerHTML = isIn
-          ? '<i class="fa-solid fa-bookmark has-text-danger"></i>'
-          : '<i class="fa-regular fa-bookmark"></i>';
-        btn.title = isIn ? 'Remove from My Playlist' : 'Add to My Playlist';
-        btn.setAttribute('aria-label', btn.title);
+        setBookmarkIconState(btn, isIn);
       }
     });
 
+    updateCurrentPlayerBookmarkButton();
     renderPlaylistDrawerContent();
   }
 
   function injectPlaylistButtonsToTracklist() {
     var rows = document.querySelectorAll('.song-row');
     rows.forEach(function (row) {
-      if (row.querySelector('.song-playlist-btn')) return;
+      if (row.querySelector('.song-playlist-btn')) {
+        return;
+      }
 
       var infoBtn = row.querySelector('.song-info-btn');
-      var container = infoBtn ? infoBtn.parentElement : null;
-      if (!container) return;
+      var container = null;
+      if (infoBtn) {
+        container = infoBtn.parentElement;
+      }
+      if (!container) {
+        return;
+      }
 
       var titleEl = row.querySelector('.song-title');
-      var title = titleEl ? titleEl.textContent.trim() : '';
+      var title = '';
+      if (titleEl) {
+        title = titleEl.textContent.trim();
+      }
 
       var btn = document.createElement('button');
       btn.className = 'song-playlist-btn';
       btn.type = 'button';
       var isIn = fanPlaylist.indexOf(title) > -1;
-      btn.innerHTML = isIn
-        ? '<i class="fa-solid fa-bookmark has-text-danger"></i>'
-        : '<i class="fa-regular fa-bookmark"></i>';
-      btn.title = isIn ? 'Remove from My Playlist' : 'Add to My Playlist';
-      btn.setAttribute('aria-label', btn.title);
+      setBookmarkIconState(btn, isIn);
 
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         toggleSongInPlaylist(title);
       });
 
-      // Insert right before the song duration / info button
       container.insertBefore(btn, infoBtn);
     });
   }
 
   function setAuthState(user) {
     currentUser = user;
-    var subForm = document.getElementById('subscribe-form');
+    var subOpenBtn = document.getElementById('btn-open-subscribe');
     var fanBar = document.getElementById('fan-logged-in-bar');
     var greeting = document.getElementById('fan-greeting');
 
     if (user) {
-      if (subForm) subForm.classList.add('is-hidden');
-      if (fanBar) fanBar.classList.remove('is-hidden');
+      if (subOpenBtn) {
+        subOpenBtn.classList.add('is-hidden');
+      }
+      if (fanBar) {
+        fanBar.classList.remove('is-hidden');
+      }
       if (greeting) {
-        var name = (user.email || '').split('@')[0];
+        var emailStr = user.email || '';
+        var name = emailStr.split('@')[0];
         greeting.textContent = 'Fan: ' + name;
-        greeting.title = user.email || '';
+        greeting.title = emailStr;
       }
     } else {
-      if (subForm) subForm.classList.remove('is-hidden');
-      if (fanBar) fanBar.classList.add('is-hidden');
+      if (subOpenBtn) {
+        subOpenBtn.classList.remove('is-hidden');
+      }
+      if (fanBar) {
+        fanBar.classList.add('is-hidden');
+      }
     }
 
     loadUserPlaylist(user);
     injectPlaylistButtonsToTracklist();
   }
 
-  // ---------------------------------------------------------------- Drawer Modal
   function openPlaylistDrawer() {
     var drawer = document.getElementById('fan-playlist-drawer');
     if (drawer) {
       drawer.classList.add('is-active');
       document.body.style.overflow = 'hidden';
       renderPlaylistDrawerContent();
+      var closeBtn = document.getElementById('fan-playlist-close');
+      if (closeBtn) {
+        closeBtn.focus({ preventScroll: true });
+      }
     }
   }
 
@@ -233,52 +333,107 @@
 
   function renderPlaylistDrawerContent() {
     var listContainer = document.getElementById('fan-playlist-items');
-    if (!listContainer) return;
-
-    if (!fanPlaylist || fanPlaylist.length === 0) {
-      listContainer.innerHTML = [
-        '<div class="has-text-centered py-6">',
-        '  <i class="fa-solid fa-music is-size-1 has-text-grey-dark mb-3"></i>',
-        '  <p class="has-text-grey-light is-size-6 mb-2">Your playlist is currently empty.</p>',
-        '  <p class="has-text-grey is-size-7">Click the bookmark icon <i class="fa-regular fa-bookmark"></i> on any song in the tracklist to build your custom collection!</p>',
-        '</div>'
-      ].join('');
+    if (!listContainer) {
       return;
     }
 
     listContainer.innerHTML = '';
+
+    if (!fanPlaylist || fanPlaylist.length === 0) {
+      var emptyWrap = document.createElement('div');
+      emptyWrap.className = 'surface-card';
+      emptyWrap.style.textAlign = 'center';
+      emptyWrap.style.alignItems = 'center';
+      emptyWrap.style.padding = '32px 16px';
+
+      var emptyTitle = document.createElement('p');
+      emptyTitle.className = 'body-muted';
+      emptyTitle.style.color = 'var(--on-ground)';
+      emptyTitle.textContent = 'Your playlist is currently empty.';
+
+      var emptySub = document.createElement('p');
+      emptySub.className = 'body-sm-muted';
+      emptySub.textContent = 'Tap the bookmark icon on any song to build your custom collection.';
+
+      emptyWrap.appendChild(emptyTitle);
+      emptyWrap.appendChild(emptySub);
+      listContainer.appendChild(emptyWrap);
+      return;
+    }
+
+    var fragment = document.createDocumentFragment();
     fanPlaylist.forEach(function (songTitle, idx) {
       var item = document.createElement('div');
-      item.className = 'box has-background-black-ter custom-border p-3 mb-2 is-flex is-align-items-center is-justify-content-space-between';
-      item.innerHTML = [
-        '<div class="is-flex is-align-items-center" style="gap: 12px; overflow: hidden;">',
-        '  <span class="has-text-grey is-size-7">' + (idx + 1) + '</span>',
-        '  <span class="has-text-white is-size-6 has-text-weight-medium text-truncate">' + songTitle + '</span>',
-        '</div>',
-        '<div class="is-flex is-align-items-center" style="gap: 8px; flex-shrink: 0;">',
-        '  <button class="button is-small is-dark custom-border btn-play-fan-song" title="Play track">',
-        '    <i class="fa-solid fa-play"></i>',
-        '  </button>',
-        '  <button class="button is-small is-text has-text-grey btn-remove-fan-song" title="Remove track">',
-        '    <i class="fa-solid fa-trash-can"></i>',
-        '  </button>',
-        '</div>'
-      ].join('');
+      item.className = 'song-row';
+      item.style.backgroundColor = 'var(--surface-container-low)';
+      item.style.border = '1px solid var(--outline-variant)';
+      item.style.marginBottom = '8px';
 
-      item.querySelector('.btn-play-fan-song').addEventListener('click', function () {
+      var leftWrap = document.createElement('div');
+      leftWrap.className = 'song-info';
+
+      var idxSpan = document.createElement('span');
+      idxSpan.className = 'track-number';
+      idxSpan.textContent = String(idx + 1);
+
+      var titleSpan = document.createElement('span');
+      titleSpan.className = 'song-title';
+      titleSpan.textContent = songTitle;
+
+      leftWrap.appendChild(idxSpan);
+      leftWrap.appendChild(titleSpan);
+
+      var rightWrap = document.createElement('div');
+      rightWrap.className = 'song-row-actions';
+
+      var playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'icon-btn';
+      playBtn.title = 'Play track';
+      playBtn.setAttribute('aria-label', 'Play ' + songTitle);
+      var playIcon = document.createElement('span');
+      playIcon.className = 'material-symbols-outlined icon-filled';
+      playIcon.style.fontSize = '18px';
+      playIcon.textContent = 'play_arrow';
+      playBtn.appendChild(playIcon);
+
+      playBtn.addEventListener('click', function () {
         playTrackByTitle(songTitle);
         closePlaylistDrawer();
       });
 
-      item.querySelector('.btn-remove-fan-song').addEventListener('click', function () {
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'icon-btn';
+      removeBtn.title = 'Remove track';
+      removeBtn.setAttribute('aria-label', 'Remove ' + songTitle);
+      var removeIcon = document.createElement('span');
+      removeIcon.className = 'material-symbols-outlined';
+      removeIcon.style.fontSize = '18px';
+      removeIcon.textContent = 'delete';
+      removeBtn.appendChild(removeIcon);
+
+      removeBtn.addEventListener('click', function () {
         toggleSongInPlaylist(songTitle);
       });
 
-      listContainer.appendChild(item);
+      rightWrap.appendChild(playBtn);
+      rightWrap.appendChild(removeBtn);
+
+      item.appendChild(leftWrap);
+      item.appendChild(rightWrap);
+      fragment.appendChild(item);
     });
+
+    listContainer.appendChild(fragment);
   }
 
   function playTrackByTitle(title) {
+    if (window.corPlayer && typeof window.corPlayer.playSongByTitle === 'function') {
+      if (window.corPlayer.playSongByTitle(title)) {
+        return;
+      }
+    }
     var allRows = document.querySelectorAll('.song-row');
     for (var i = 0; i < allRows.length; i++) {
       var row = allRows[i];
@@ -291,20 +446,27 @@
   }
 
   function playAllPlaylist() {
-    if (!fanPlaylist || fanPlaylist.length === 0) return;
-    playTrackByTitle(fanPlaylist[0]);
+    if (!fanPlaylist || fanPlaylist.length === 0) {
+      return;
+    }
+    if (window.corPlayer && typeof window.corPlayer.playQueueByTitles === 'function') {
+      window.corPlayer.playQueueByTitles(fanPlaylist);
+    } else {
+      playTrackByTitle(fanPlaylist[0]);
+    }
     closePlaylistDrawer();
   }
 
-  // ---------------------------------------------------------------- Subscribe Submit
   async function handleSubscribeSubmit(e) {
     e.preventDefault();
     var emailInput = document.getElementById('subscribe-email');
     var btn = document.getElementById('subscribe-btn');
-    if (!emailInput) return;
+    if (!emailInput) {
+      return;
+    }
 
     var email = (emailInput.value || '').trim();
-    if (!email || !email.includes('@')) {
+    if (!email || email.indexOf('@') === -1) {
       showNotice('Please enter a valid email address.', true);
       return;
     }
@@ -314,22 +476,20 @@
       return;
     }
 
-    var origText = btn ? btn.innerHTML : 'Subscribe';
+    var origText = 'Send Magic Link';
     if (btn) {
+      origText = btn.textContent;
       btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+      btn.textContent = 'Sending...';
     }
 
     try {
-      // 1. Insert into subscribers table (mailing list)
       try {
-        await client.from('subscribers').insert([{ email: email, source: 'navbar_subscribe' }]);
+        await client.from('subscribers').insert([{ email: email, source: 'pwa_subscribe' }]);
       } catch (subErr) {
-        // Table might not exist yet or email already subscribed; proceed to magic link
         console.info('[fan-auth] Subscribers table note:', subErr.message);
       }
 
-      // 2. Send Magic Link / OTP via Supabase Auth
       var redirectUrl = window.location.origin + window.location.pathname;
       var authRes = await client.auth.signInWithOtp({
         email: email,
@@ -343,6 +503,7 @@
       }
 
       emailInput.value = '';
+      closeSubscribeModal();
       showNotice('Magic link sent to ' + email + '! Check your inbox to sign in and save your personal playlist.', false);
     } catch (err) {
       console.error('[fan-auth] Subscribe error:', err);
@@ -350,53 +511,107 @@
     } finally {
       if (btn) {
         btn.disabled = false;
-        btn.innerHTML = origText;
+        btn.textContent = origText;
       }
     }
   }
 
-  // ---------------------------------------------------------------- Initialize
   function setup() {
     client = initClient();
 
-    // Form submit listener
     var form = document.getElementById('subscribe-form');
-    if (form) form.addEventListener('submit', handleSubscribeSubmit);
+    if (form) {
+      form.addEventListener('submit', handleSubscribeSubmit);
+    }
 
-    // Sign out listener
-    var signoutBtn = document.getElementById('fan-signout-btn');
-    if (signoutBtn) {
-      signoutBtn.addEventListener('click', async function () {
-        if (client) await client.auth.signOut();
-        setAuthState(null);
-        showNotice('Signed out successfully.');
+    var openSubscribeBtn = document.getElementById('btn-open-subscribe');
+    if (openSubscribeBtn) {
+      openSubscribeBtn.addEventListener('click', openSubscribeModal);
+    }
+
+    var bioSubscribeBtn = document.getElementById('btn-bio-subscribe');
+    if (bioSubscribeBtn) {
+      bioSubscribeBtn.addEventListener('click', openSubscribeModal);
+    }
+
+    var closeSubscribeBtn = document.getElementById('subscribe-modal-close');
+    if (closeSubscribeBtn) {
+      closeSubscribeBtn.addEventListener('click', closeSubscribeModal);
+    }
+
+    var subscribeModal = document.getElementById('subscribe-modal');
+    if (subscribeModal) {
+      subscribeModal.addEventListener('click', function (e) {
+        if (e.target === subscribeModal) {
+          closeSubscribeModal();
+        }
       });
     }
 
-    // Playlist Drawer open/close
+    var signoutBtn = document.getElementById('fan-signout-btn');
+    if (signoutBtn) {
+      signoutBtn.addEventListener('click', async function () {
+        if (client) {
+          await client.auth.signOut();
+        }
+        setAuthState(null);
+        showNotice('Signed out successfully.', false);
+      });
+    }
+
     var openBtn = document.getElementById('btn-open-playlist');
-    if (openBtn) openBtn.addEventListener('click', openPlaylistDrawer);
+    if (openBtn) {
+      openBtn.addEventListener('click', openPlaylistDrawer);
+    }
 
     var closeBtn = document.getElementById('fan-playlist-close');
-    if (closeBtn) closeBtn.addEventListener('click', closePlaylistDrawer);
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closePlaylistDrawer);
+    }
 
     var drawerOverlay = document.getElementById('fan-playlist-drawer');
     if (drawerOverlay) {
       drawerOverlay.addEventListener('click', function (e) {
-        if (e.target === drawerOverlay) closePlaylistDrawer();
+        if (e.target === drawerOverlay) {
+          closePlaylistDrawer();
+        }
       });
     }
 
     var playAllBtn = document.getElementById('btn-play-all-playlist');
-    if (playAllBtn) playAllBtn.addEventListener('click', playAllPlaylist);
+    if (playAllBtn) {
+      playAllBtn.addEventListener('click', playAllPlaylist);
+    }
+
+    var bookmarkCurrentBtn = document.getElementById('btn-bookmark-current');
+    if (bookmarkCurrentBtn) {
+      bookmarkCurrentBtn.addEventListener('click', function () {
+        if (window.corPlayer && typeof window.corPlayer.getCurrentSong === 'function') {
+          var currentSong = window.corPlayer.getCurrentSong();
+          if (currentSong && currentSong.title) {
+            toggleSongInPlaylist(currentSong.title);
+          }
+        }
+      });
+    }
+
+    window.addEventListener('cor:trackchange', function () {
+      updateCurrentPlayerBookmarkButton();
+    });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawerOverlay && drawerOverlay.classList.contains('is-active')) {
+      if (e.key !== 'Escape') {
+        return;
+      }
+      if (subscribeModal && subscribeModal.classList.contains('is-active')) {
+        closeSubscribeModal();
+        return;
+      }
+      if (drawerOverlay && drawerOverlay.classList.contains('is-active')) {
         closePlaylistDrawer();
       }
     });
 
-    // Observer to re-inject playlist bookmark icons whenever songs are loaded/rendered
     var songList = document.getElementById('song-list');
     if (songList && window.MutationObserver) {
       var observer = new MutationObserver(function () {
@@ -406,15 +621,22 @@
       observer.observe(songList, { childList: true });
     }
 
-    // Auth state detection
     if (client) {
       client.auth.getSession().then(function (res) {
         var session = res.data && res.data.session;
-        setAuthState(session ? session.user : null);
+        if (session) {
+          setAuthState(session.user);
+        } else {
+          setAuthState(null);
+        }
       });
 
       client.auth.onAuthStateChange(function (event, session) {
-        setAuthState(session ? session.user : null);
+        if (session) {
+          setAuthState(session.user);
+        } else {
+          setAuthState(null);
+        }
         if (event === 'SIGNED_IN') {
           showNotice('Welcome back! Your personal playlist is ready.', false);
         }
@@ -430,4 +652,3 @@
     setup();
   }
 })();
-
